@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroAssist Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L9 9H15L12 2Z" fill="var(--color-starship)"/>
+                <path d="M22 10.5C22 16.299 17.5228 21 12 21C6.47715 21 2 16.299 2 10.5C2 7.76632 3.0373 5.27552 4.74315 3.33618C9.56948 4.72295 12 11 12 11C12 11 14.4305 4.72295 19.2568 3.33618C20.9627 5.27552 22 7.76632 22 10.5Z" fill="var(--color-malachite)"/>
+            </svg>
+            <h1 data-i18n="app_title">AgroAssist Analytics</h1>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <h3 class="nav-section-title" data-i18n="farm_selector">Operational Farm</h3>
+            <div class="farm-selector-wrapper">
+                <select id="farm-selector" class="dropdown-select">
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+            
+            <div class="nav-divider"></div>
+            
+            <a href="#" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                <span data-i18n="nav_dashboard">Dashboard</span>
+            </a>
+            <a href="farm.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <span data-i18n="nav_farm">Operational Farm</span>
+            </a>
+        </nav>
+    </aside>
+
+    <div class="app-layout">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="date-picker-widget">
+                <label for="dataset-date">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <span data-i18n="select_date">Analysis Date:</span>
+                </label>
+                <input type="date" id="dataset-date" class="date-input" title="Select a date from your active farm logs">
+            </div>
+
+            <div class="language-toggle">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="hi">HI</button>
+                <button class="lang-btn" data-lang="mr">MR</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <div class="content-wrapper">
+                <!-- Section Left: Sensors & Telemetry -->
+                <section class="telemetry-section">
+                    <div class="section-header">
+                        <h2 data-i18n="input_title">Farm Telemetry & Soil Metrics</h2>
+                        <p class="subtitle" data-i18n="input_subtitle">Live data binding via CSV. Override sliders manually if needed.</p>
+                    </div>
+                    
+                    <form id="agri-form">
+                        <!-- Data cards instead of raw inputs -->
+                        <div class="data-cards-grid">
+                            
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span class="metric-title" data-i18n="nitrogen">Nitrogen (N)</span>
+                                    <span class="val-display" id="val-n">0</span>
+                                </div>
+                                <input type="range" id="nitrogen" name="nitrogen" min="0" max="150" value="0">
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span class="metric-title" data-i18n="phosphorus">Phosphorus (P)</span>
+                                    <span class="val-display" id="val-p">0</span>
+                                </div>
+                                <input type="range" id="phosphorus" name="phosphorus" min="0" max="150" value="0">
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span class="metric-title" data-i18n="potassium">Potassium (K)</span>
+                                    <span class="val-display" id="val-k">0</span>
+                                </div>
+                                <input type="range" id="potassium" name="potassium" min="0" max="150" value="0">
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span class="metric-title" data-i18n="temperature">Temperature (°C)</span>
+                                    <span class="val-display" id="val-temp">0</span>
+                                </div>
+                                <input type="range" id="temperature" name="temperature" min="0" max="50" value="0" step="0.1">
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span class="metric-title" data-i18n="humidity">Humidity (%)</span>
+                                    <span class="val-display" id="val-hum">0</span>
+                                </div>
+                                <input type="range" id="humidity" name="humidity" min="0" max="100" value="0" step="0.1">
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span class="metric-title" data-i18n="ph">Soil pH</span>
+                                    <span class="val-display" id="val-ph">0</span>
+                                </div>
+                                <input type="range" id="ph" name="ph" min="0" max="14" value="0" step="0.1">
+                            </div>
+                            
+                            <!-- Spans two columns if needed -->
+                            <div class="metric-card full-width">
+                                <div class="metric-header">
+                                    <span class="metric-title" data-i18n="rainfall">Rainfall (mm)</span>
+                                    <span class="val-display" id="val-rain">0</span>
+                                </div>
+                                <input type="range" id="rainfall" name="rainfall" min="0" max="400" value="0" step="0.1">
+                            </div>
+
+                        </div>
+                        
+                        <div class="action-footer">
+                            <button type="button" id="analyze-btn" class="btn-primary">
+                                <span data-i18n="analyze_btn">Run Analysis Matrix</span>
+                                <div class="loader hidden"></div>
+                            </button>
+                            <span class="sync-status" id="db-status">
+                                <span class="dot"></span> <span data-i18n="sync_status">Syncing Dataset...</span>
+                            </span>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Section Right: AI Output Terminal -->
+                <section class="results-section">
+                    <div class="terminal-card">
+                        <div class="terminal-header">
+                            <h2 data-i18n="results_title">Agronomist Field Report</h2>
+                            <div class="dots"><span></span><span></span><span></span></div>
+                        </div>
+                        
+                        <div id="results-content" class="empty-state">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-malachite)" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <p data-i18n="empty_report">Awaiting telemetry data trigger for prescriptive analytics.</p>
+                        </div>
+
+                        <div id="results-display" class="hidden">
+                            <!-- Tier 1 -->
+                            <div class="report-block">
+                                <h3 data-i18n="crop_suitability">Recommended Crops</h3>
+                                <div class="crop-list" id="crop-list"></div>
+                            </div>
+                            <!-- Pesticide Alerts Card -->
+                            <div class="report-block" id="pesticide-card" style="display:none;">
+                                <h3 data-i18n="pesticide_alerts">Pesticide Alerts</h3>
+                                <ul id="pesticide-list"></ul>
+                            </div>
+                            <!-- Rainfall Chart Card -->
+                            <div class="report-block" id="rainfall-card" style="display:none;">
+                                <h3 data-i18n="rainfall_trend">Rainfall Trend</h3>
+                                <canvas id="rainfall-chart" width="400" height="200"></canvas>
+                            </div>
+                            <!-- Temperature Chart Card -->
+                            <div class="report-block" id="temperature-card" style="display:none;">
+                                <h3 data-i18n="temperature_trend">Temperature Trend</h3>
+                                <canvas id="temperature-chart" width="400" height="200"></canvas>
+                            </div>
+                            <!-- Yield Chart Card -->
+                            <div class="report-block" id="yield-card" style="display:none;">
+                                <h3 data-i18n="yield_summary">Yield Summary</h3>
+                                <canvas id="yield-chart" width="400" height="200"></canvas>
+                            </div>
+                            <div class="report-block">
+                            </div>
+                            
+                            <hr class="divider">
+
+                            <!-- Tier 2 alerts -->
+                            <div class="report-block" id="safety-alert" style="display: none;">
+                                <h3 class="alert-title">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="alert-icon" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                    <span data-i18n="safety_guardrail">Safety Guardrail Alert</span>
+                                </h3>
+                                <p id="safety-message" class="alert-body" data-i18n="toxicity_warning"></p>
+                            </div>
+
+                            <!-- Prescriptions -->
+                            <div class="report-block" id="fertilizer-prescription">
+                                <h3 data-i18n="fertilizer_prescription">Fertilizer Prescription</h3>
+                                <div id="fertilizer-details" style="font-size: 0.9rem; margin-bottom: 0.8rem; color: var(--color-starship); border-left: 2px solid var(--color-starship); padding-left: 0.5rem;"></div>
+                                <ul class="prescription-list" id="prescription-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts: CSV Data injected first, then App Logic -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

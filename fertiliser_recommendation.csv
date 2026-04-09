@@ -1,0 +1,6 @@
+// Create sample fertilizer recommendation CSV
+crop,fertilizer,dosage
+rice,NPK,100kg/ha
+maize,Urea,80kg/ha
+chickpea,Phosphorous,60kg/ha
+wheat,Potash,90kg/ha
